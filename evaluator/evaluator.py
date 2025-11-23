@@ -12,6 +12,7 @@ from langchain_openai import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.schema import SystemMessage, HumanMessage
 from translate.storage.tmx import tmxfile
+from langchain_community.llms import CTranslate2
 
 
 logging.basicConfig(
@@ -28,7 +29,7 @@ logging.basicConfig(
 def load_llm(model_type: str, model_path: str = None, temperature: float = 0):
     """Return a LangChain-compatible LLM depending on model_type."""
     if model_type == "gemma3":
-        return ChatLlamaCpp(
+        '''return ChatLlamaCpp(
             temperature=temperature,
             model_path=model_path,
             n_ctx=2048,
@@ -39,7 +40,25 @@ def load_llm(model_type: str, model_path: str = None, temperature: float = 0):
             repeat_penalty=1.1,
             top_p=1.0,
             verbose=False,
-        )
+        )'''
+
+    if model_type == "gemma3":
+        return CTranslate2(
+            # output_dir from above:
+            model_path="/home/jordi/sc/ct2-eval/gemma_3_27b_it.ct2",
+            tokenizer_name="google/gemma-3-27b-it",
+            max_length=8192,
+            compute_type="int8",
+            ctranslate2_kwargs={
+                "intra_threads": 4,   # Threads per machine (CPU threading)
+                "inter_threads": 8    # Parallelism across batches
+            }            
+            #device="cuda",
+            # device_index can be either single int or list or ints,
+            # indicating the ids of GPUs to use for inference:
+            #device_index=[0, 1],
+            #compute_type="bfloat16",
+            )
     if model_type == "gpt-oss":
         return ChatLlamaCpp(
             temperature=temperature,
@@ -169,11 +188,13 @@ def translate(llm, prompt: str, english: str, catalan: str) -> str:
         SystemMessage(content=prompt),
         HumanMessage(content=text_to_review),
     ]
+#    print(f"\nPrompt: {messages}")
     ai_msg = llm.invoke(messages)
-    answer = (ai_msg.content or "").strip()
-    logging.info(f"s: {english}")
-    logging.info(f"t: {catalan}")
-    logging.info(f"a: {answer}\n")
+    print(f"\nAnswer:\n----------------- {ai_msg}\n-----------------\n\n")
+    answer = (ai_msg or "").strip()
+#    logging.info(f"s: {english}")
+#    logging.info(f"t: {catalan}")
+#    logging.info(f"a: {answer}\n")
     return answer
 
 
