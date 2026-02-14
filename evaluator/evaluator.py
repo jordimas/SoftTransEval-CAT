@@ -113,9 +113,9 @@ def load_llm(model_type: str, model_path: str = None, temperature: float = 0):
             model="gpt-5-mini",
             max_tokens=4096,
         )
-    elif model_type == "gemini-2.5-flash":
+    elif model_type == "gemini-3.0-flash":
         return ChatGoogleGenerativeAI(
-            model="gemini-2.5-flash",
+            model="gemini-3-flash-preview",
             temperature=temperature,
             max_output_tokens=4096,
         )
@@ -140,7 +140,7 @@ def get_args():
             "gemma3",
             "gpt-5",
             "gpt-5-mini",
-            "gemini-2.5-flash",
+            "gemini-3.0-flash",
             "gemini-3.0-pro",
             "gpt-oss",
             "mistral",
@@ -156,7 +156,7 @@ def get_args():
 # Prompt & Metadata
 # -------------------------
 def load_prompt(model: str, prompt_version: str):
-    if model in ["gemini-3.0-pro", "gemini-2.5-flash"]:
+    if model in ["gemini-3.0-pro", "gemini-3.0-flash"]:
         model = "gemini"
     elif model in ["gpt-5", "gpt-5-mini"]:
         model = "gpt"
@@ -190,8 +190,8 @@ def translate(llm, prompt: str, english: str, catalan: str) -> str:
     ]
 #    print(f"\nPrompt: {messages}")
     ai_msg = llm.invoke(messages)
+    answer = (ai_msg.content if hasattr(ai_msg, 'content') else ai_msg or "").strip()    
     print(f"\nAnswer:\n----------------- {ai_msg}\n-----------------\n\n")
-    answer = (ai_msg or "").strip()
 #    logging.info(f"s: {english}")
 #    logging.info(f"t: {catalan}")
 #    logging.info(f"a: {answer}\n")
@@ -268,7 +268,7 @@ if __name__ == "__main__":
         if args.model_type not in [
             "gpt-5-mini",
             "gpt-5",
-            "gemini-2.5-flash",
+            "gemini-3.0-flash",
             "gemini-3.0-pro",
         ]:
             raise ValueError("Unknown model")

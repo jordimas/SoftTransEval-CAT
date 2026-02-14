@@ -30,7 +30,7 @@ eval-qwen3:
 		python evaluator/json_to_md.py $$(ls -t ./output/*.json | head -n 1); \
 	done
 
-models := "gemini-3.0-pro"
+models := "gemini-3.0-flash"
 
 all-cloud:
 	@for model in $(models); do \
