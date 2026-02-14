@@ -119,9 +119,9 @@ def load_llm(model_type: str, model_path: str = None, temperature: float = 0):
             temperature=temperature,
             max_output_tokens=4096,
         )
-    elif model_type == "gemini-2.5-pro":
+    elif model_type == "gemini-3.0-pro":
         return ChatGoogleGenerativeAI(
-            model="gemini-2.5-pro",
+            model="gemini-3-pro-preview",
             temperature=temperature,
             max_output_tokens=4096,
         )
@@ -141,7 +141,7 @@ def get_args():
             "gpt-5",
             "gpt-5-mini",
             "gemini-2.5-flash",
-            "gemini-2.5-pro",
+            "gemini-3.0-pro",
             "gpt-oss",
             "mistral",
             "qwen3",
@@ -156,7 +156,7 @@ def get_args():
 # Prompt & Metadata
 # -------------------------
 def load_prompt(model: str, prompt_version: str):
-    if model in ["gemini-2.5-pro", "gemini-2.5-flash"]:
+    if model in ["gemini-3.0-pro", "gemini-2.5-flash"]:
         model = "gemini"
     elif model in ["gpt-5", "gpt-5-mini"]:
         model = "gpt"
@@ -269,7 +269,7 @@ if __name__ == "__main__":
             "gpt-5-mini",
             "gpt-5",
             "gemini-2.5-flash",
-            "gemini-2.5-pro",
+            "gemini-3.0-pro",
         ]:
             raise ValueError("Unknown model")
         else:
