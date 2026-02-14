@@ -191,7 +191,7 @@ def translate(llm, prompt: str, english: str, catalan: str) -> str:
 #    print(f"\nPrompt: {messages}")
     ai_msg = llm.invoke(messages)
     answer = (ai_msg.content if hasattr(ai_msg, 'content') else ai_msg or "").strip()    
-    print(f"\nAnswer:\n----------------- {ai_msg}\n-----------------\n\n")
+#    print(f"\nAnswer:\n----------------- {answer}\n-----------------\n\n")
 #    logging.info(f"s: {english}")
 #    logging.info(f"t: {catalan}")
 #    logging.info(f"a: {answer}\n")
